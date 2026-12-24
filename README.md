@@ -1,28 +1,23 @@
 # つぎ、どの駅すむ？
 
-自分だけが見るためのサイトです。合言葉を入れるまで、駅のデータは配信されません。
+自分だけが見るための駅比較サイトです。合言葉の入力画面はなく、Vercel の **Vercel Authentication（Deployment Protection → All Deployments）** で自分のアカウントだけが閲覧できるようにして使います。
 
 ## 中身
 
-- `private/index.html`：つぎ、どの駅すむ？の画面とデータ
-- `api/index.js`：合言葉の確認
-- `public/icon.svg`：アイコン。合言葉なしで見えるのはこれだけ
-- `vercel.json`：Vercelの設定
+- `public/index.html`：つぎ、どの駅すむ？の画面とデータ（194駅）
+- `public/icon.svg`：アイコン
+- `public/robots.txt`：クローラ拒否設定
+- `vercel.json`：Vercel の配信・検索除外ヘッダ設定
 
 ## 置き方
 
-1. GitHubで新しいリポジトリを作り、必ず「Private」を選ぶ
-2. このフォルダの中身をすべて入れる
-3. Vercelの「Add New」から「Project」を選び、このリポジトリを読み込む
-4. 「Environment Variables」に、名前を `SITE_PASSWORD`、値を自分で決めた合言葉にして追加する
-5. 「Deploy」を押す
+1. GitHub で新しいリポジトリを作り、必ず **「Private」** を選ぶ
+2. このフォルダの中身を push する
+3. Vercel の「Add New」→「Project」からこのリポジトリを Import して「Deploy」を押す（環境変数の設定は不要）
+4. デプロイ後、Vercel のプロジェクト画面で **Settings → Deployment Protection → Vercel Authentication** を **「All Deployments」** に切り替えて保存する（無料 Hobby プランでも利用可）
 
-合言葉は12文字以上にします。ほかのサービスで使っているパスワードは使いません。未設定か12文字未満のときは、中身が表示されません。
-
-## あとから変えるとき
-
-合言葉は、Vercelの「Settings」の「Environment Variables」で変え、もう一度デプロイすると切り替わります。変えると、ログイン中の端末もすべて入れ直しになります。一度入れた合言葉は30日間有効です。
+これで自分の Vercel アカウントでログインしたブラウザからは合言葉なしでそのまま開き、第三者は URL を知っていても閲覧できません。
 
 ## 注意
 
-SUUMOとホームメイトの家賃、利用条件が確認できていない時刻表の計算結果を含みます。リポジトリを公開に変えたり、合言葉を他の人に渡したりしないでください。
+SUUMO とホームメイトの家賃、利用条件が確認できていない時刻表の計算結果を含みます。リポジトリを公開に変えたり、Vercel Authentication（All Deployments）をオフにして第三者へ共有したりしないでください。
