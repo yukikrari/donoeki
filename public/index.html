@@ -56,7 +56,7 @@ dialog::backdrop{background:#1f244099}
 .price{background:#ffe3d3;border-radius:16px;padding:12px 16px;margin-top:14px}.price b{font-size:38px;font-weight:800;line-height:1.1}.price p{margin:2px 0 0;font-size:13px}
 .rk{display:grid;grid-template-columns:84px 72px 1fr;gap:10px;align-items:center;padding:7px 0;font-weight:800}.rk .g{justify-self:center}
 .lns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.lnb{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 12px 6px 8px;font-weight:800;font-size:15px;line-height:1.2}
-.lgm{display:block;flex:none;height:30px;width:calc(30px * var(--w))}.lgs{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}.lgs .lgm{height:22px;width:calc(22px * var(--w))}.sub .sm{display:none}@media(max-width:640px){.sub .sm{display:inline}.lgs{display:none}}
+.lnb.plain{min-height:46px;padding-left:12px}.lgm{display:block;flex:none;height:30px;width:calc(30px * var(--w))}.lgs{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}.lgs .lgm{height:22px;width:calc(22px * var(--w))}.sub .sm{display:none}@media(max-width:640px){.sub .sm{display:inline}.lgs{display:none}}
 .pos{display:flex;margin-top:4px;height:10px;border-radius:5px;background:var(--line)}.pos i{flex:1}.pos i[class]{flex:none;width:9px;height:16px;margin-top:-3px;border-radius:4px;border:2px solid var(--ink)}
 ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:7px 0}li b{white-space:nowrap}
 #lm li{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline}#lm b{font-size:13px;color:var(--mute)}#lm p{margin:0;overflow-wrap:anywhere}#lm span{display:inline-block}
@@ -411,9 +411,10 @@ const lineMark=(l,title=l)=>{const[cd,cl,ty]=LM[l]||[l.slice(0,2),'#8d93a8','p']
  const W=ty==='m'||ty==='t'?30:Math.max(30,Math.ceil((x1-x0)*k+(full?8:11))),
   box=ty==='m'||ty==='t'?`<circle cx="15" cy="15" r="13" fill="#fff" stroke="${cl}" stroke-width="4"/>`:full?`<rect width="${W}" height="30" rx="${ty==='js'?7:8}" fill="${cl}"/>`:`<rect x="2" y="2" width="${W-4}" height="26" rx="5.5" fill="#fff" stroke="${cl}" stroke-width="4"/>`;
  return `<svg class="lgm" viewBox="0 0 ${W} 30" style="--w:${W/30}" role="img" aria-label="${title}"><title>${title}</title>${box}<g fill="${ink}" transform="translate(${W/2-(x0+x1)/2*k} ${15+(y0+y1)/2*k}) scale(${k} ${-k})">${paths}</g></svg>`};
-const lineChip=l=>`<span class="lnb">${lineMark(l)}${l}</span>`;
+const NOMARK='上野東京ライン';
+const lineChip=l=>l===NOMARK?`<span class="lnb plain">${l}</span>`:`<span class="lnb">${lineMark(l)}${l}</span>`;
 // 一覧用。同じ記号の路線(宇都宮線と高崎線)は1つにまとめる
-const lineMarks=ls=>{const m=new Map();ls.forEach(l=>{const v=LM[l]||[l.slice(0,2),'#8d93a8'],key=v[0]+v[1];m.set(key,[...(m.get(key)||[]),l])});return [...m.values()].map(a=>lineMark(a[0],a.join('・'))).join('')};
+const lineMarks=ls=>{const m=new Map();ls.filter(l=>l!==NOMARK).forEach(l=>{const v=LM[l]||[l.slice(0,2),'#8d93a8'],key=v[0]+v[1];m.set(key,[...(m.get(key)||[]),l])});return [...m.values()].map(a=>lineMark(a[0],a.join('・'))).join('')};
 const LMK=[['shop','買い物'],['street','商店街・横丁'],['sight','名所・公園']];
 function show(d){
  $('#dlg').innerHTML=`<div class="top">${big(d)}<button class="x" aria-label="閉じる">×</button></div><div class="in">
