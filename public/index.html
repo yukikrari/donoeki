@@ -349,7 +349,7 @@ function show(d){
  <h3>路線</h3><div class="lns">${d.lines.map(lineChip).join('')}</div>
  <h3>主な駅への時間</h3><ul>${d.hub.filter(h=>h[0]!==d.n).map(([h,t,c])=>`<li>${h}<span>${c?`乗り換え${c}回`:'乗り換えなし'}　<b>約${t}分</b></span></li>`).join('')}</ul><p class="note">平日の朝7時から夜9時までの真ん中の値で、乗ってから着くまでの目安です。</p>
  ${Object.keys(d.lm).length?'<h3>主な施設・名所</h3><ul id="lm"></ul>':''}
- <h3>電車</h3><ul><li>1日の利用者<b>約${f(Math.round(d.rid/1000)/10)}万人</b></li></ul>
+ <h3>1日の利用者</h3><p><strong>約${f(Math.round(d.rid/1000)/10)}万人</strong></p>
  <h3>スーパー　${d.shops.length?`約${d.shops.length}店`:'見つかりません'}</h3>${d.shops.length?`<ul id="sl"></ul>`:''}<p class="note">駅から800m以内のチェーン店。まいばすけっとは除いています。距離は直線です。地図データからの推定で、閉店した店が含まれる可能性があります。</p></div>`;
  const lm=$('#lm');if(lm)LMK.forEach(([k,l])=>{const v=d.lm[k];if(!v)return;const li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent=l;v.forEach((n,i)=>{const s=document.createElement('span');s.textContent=i<v.length-1?n+'、':n;p.append(s)});li.append(b,p);lm.append(li)});
  const sl=$('#sl');if(sl)d.shops.forEach(([n,m])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=`約${m}m`;li.append(n,b);sl.append(li)});
