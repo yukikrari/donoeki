@@ -27,7 +27,7 @@ input[type=checkbox]{accent-color:var(--or);width:19px;height:19px;flex:none}inp
 #q{flex:1;min-width:180px;min-height:46px;font-size:16px;padding:0 18px;border:2px solid var(--ink);border-radius:23px;background:#fff}
 select{min-height:46px;border:2px solid var(--ink);border-radius:23px;background:#fff;font-weight:700;font-size:16px;padding:0 16px}
 #hit{font-weight:800}
-.head,.row{display:grid;grid-template-columns:minmax(200px,1.8fr) repeat(3,minmax(74px,.9fr)) minmax(138px,1.2fr) 44px;gap:8px;align-items:center}
+.head,.row{display:grid;grid-template-columns:minmax(200px,1.8fr) repeat(3,minmax(74px,.8fr)) minmax(92px,1fr) minmax(138px,1.2fr) 44px;gap:8px;align-items:center}
 .head{padding:0 14px;font-size:14px}.head button{border:0;background:none;font-weight:800;min-height:44px;padding:0;color:var(--mute)}.head button:first-child{text-align:left}.head button[aria-pressed=true]{color:#c23c08}
 .head span{text-align:center;font-weight:800;color:var(--mute)}
 .row{border:0;border-top:2px solid var(--line);padding:10px 14px;cursor:pointer}.row:hover{background:#fff6ee}
@@ -84,9 +84,10 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 @media(max-width:640px){
  .head{display:none}.row{grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:14px 0}
  .st{grid-column:1/4;grid-row:1}.pick{grid-column:4;grid-row:1;justify-self:end}.lab{display:block;font-size:13px;font-weight:700}
- .rent{display:block;text-align:center}.rent b{font-size:15px}.rent .tx{display:block;margin-top:3px;white-space:nowrap}
+ .row>.c:has(.two){grid-column:1/3}.row>.rent{grid-column:3/5}.rent{display:block;text-align:center}.rent b{font-size:15px}.rent .tx{display:block;margin-top:3px;white-space:nowrap}
  #sort{flex:1}
 }
+.two span{display:block;font-weight:800;font-size:14px;white-space:nowrap}.two b{font-size:18px}
 /* 共通の飾り */
 .nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;justify-content:center;gap:6px;padding:7px 14px}
 .nav button{border:0;border-radius:999px;background:none;color:#fff;font-weight:800;font-size:16px;min-height:42px;padding:0 20px;white-space:nowrap}
@@ -297,6 +298,7 @@ const big=(d)=>`<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMid meet" sty
 const f=n=>n.toLocaleString(),yen=n=>n==null?'未取得':n.toFixed(Math.abs(n*10-Math.round(n*10))>.01?2:1),LINES=['中央線','総武線','山手線','京浜東北線','埼京線','湘南新宿ライン','上野東京ライン','常磐線','京王線','小田急線','井の頭線','東急東横線','東急田園都市線','東急目黒線','西武池袋線','西武新宿線','東武東上線','東西線','半蔵門線','有楽町線','浅草線','大江戸線','丸ノ内線','千代田線','東急大井町線','東急池上線','東武スカイツリーライン'];
 const F={to:'',min:30,direct:false,rent:15.4,rank:{},train:new Set(),ward:new Set(),line:new Set()};
 const near=d=>{const to=F.to||'新宿';if(F.to===d.n)return 'この駅';const h=d.hub.find(x=>x[0]===(d.n===to?'東京':to));return `${h[0]}${h[1]}分`};
+const two=d=>{const h=d.hub.filter(x=>x[0]!==d.n).sort((a,b)=>(b[0]===F.to)-(a[0]===F.to)||a[1]-b[1]).slice(0,2);return '<span class="two">'+h.map(x=>`<span>${x[0]} <b>${x[1]}</b>分</span>`).join('')+'</span>'};
 const K=[['safe','治安',d=>d.r.safe?`事件 約${f(d.cr)}件`:d.cov<50?'未取得':`${f(d.cr)}件以上`],['town','にぎやか度'],['access','アクセス',near]];
 const R4=[['rent','1Kの家賃',d=>yen(d.rent)+(d.rent==null?'':'万円')],...K];
 const V=['town','access','safe','rent'].map(k=>R4.find(x=>x[0]===k));
@@ -331,13 +333,13 @@ const bd=(g,no,k)=>g==='-'?`<span class="g N">${no?'なし':'参考'}</span>`:`<
 const rentTx=d=>d.rent==null?'<small>未取得</small>':`${d.src==='h'?'<span class="rf">参考</span>':''}<b>${yen(d.rent)}</b><small>万円</small>`;
 const NONE='<p class="none">条件に合う駅がありません。上の条件を1つ消すと見つかるかもしれません。</p>';
 function list(R){
- return `<div class="head"><button data-s="line">駅</button>${V.map(([k,l])=>`<button data-s="${k}">${l} ↕</button>`).join('')}<span>比較</span></div>`+
+ return `<div class="head"><button data-s="line">駅</button>${V.map(([k,l])=>(k==='rent'?'<span>主要駅まで</span>':'')+`<button data-s="${k}">${l} ↕</button>`).join('')}<span>比較</span></div>`+
  (R.map(d=>`<div class="row" data-n="${d.n}"><div class="st">${small(d.n)}<div><button class="nm">${d.n}</button><span class="sub">${code(d)}${d.ward}・${d.lines.join('、')}</span></div></div>
- ${V.map(([k,l,t])=>k==='rent'?`<div class="rent"><span class="lab">1K家賃</span><span class="tx">${rentTx(d)}</span></div>`:`<div class="c"><span class="lab">${l}</span>${bd(d.g[k],k==='safe'&&d.cov<50,k)}<span class="num">${k==='town'?'&nbsp;':t(d).replace('事件 ','')}</span></div>`).join('')}
+ ${V.map(([k,l,t])=>k==='rent'?`<div class="c"><span class="lab">主要駅まで</span>${two(d)}</div><div class="rent"><span class="lab">1K家賃</span><span class="tx">${rentTx(d)}</span></div>`:`<div class="c"><span class="lab">${l}</span>${bd(d.g[k],k==='safe'&&d.cov<50,k)}<span class="num">${k==='safe'?t(d).replace('事件 ',''):'&nbsp;'}</span></div>`).join('')}
  <div class="c pick"><input type="checkbox" data-p="${d.n}" aria-label="${d.n}を比較に入れる" ${picked.has(d.n)?'checked':picked.size>3?'disabled':''}></div></div>`).join('')||NONE)}
 function cmp(){const S=D.filter(d=>picked.has(d.n));if(!S.length)return '<p class="none">駅一覧の右側のチェックを入れると、4駅まで並べて比べられます。</p>';
  const tr=(l,t)=>`<tr><th>${l}</th>${S.map(d=>`<td>${t(d)}</td>`).join('')}</tr>`;
- return `<div class="cmp"><table>${tr('',d=>small(d.n)+`<b>${d.n}</b>`)}${V.map(([k,l,t])=>tr(l,d=>k==='rent'?`<div class="rent"><span class="tx">${rentTx(d)}</span></div>`:bd(d.g[k],k==='safe'&&d.cov<50,k)+(t?`<span class="num">${t(d)}</span>`:''))).join('')}${tr('快速・急行など',d=>d.rapid)}${tr('スーパー',d=>d.shops.length?`約${d.shops.length}店`:'見つかりません')}</table></div>`}
+ return `<div class="cmp"><table>${tr('',d=>small(d.n)+`<b>${d.n}</b>`)}${V.map(([k,l,t])=>(k==='rent'?tr('主要駅まで',two):'')+tr(l,d=>k==='rent'?`<div class="rent"><span class="tx">${rentTx(d)}</span></div>`:bd(d.g[k],k==='safe'&&d.cov<50,k)+(k==='safe'?`<span class="num">${t(d)}</span>`:''))).join('')}${tr('快速・急行など',d=>d.rapid)}${tr('スーパー',d=>d.shops.length?`約${d.shops.length}店`:'見つかりません')}</table></div>`}
 const LM={'中央線':['JC','#f15a22','j'],'総武線':['JB','#f5c400','j'],'山手線':['JY','#80c241','j'],'京浜東北線':['JK','#00b2e5','j'],'埼京線':['JA','#00ac9a','j'],'常磐線':['JJ','#00b261','j'],'東海道線':['JT','#f68b1e','j'],'横須賀線':['JO','#0070b9','j'],'湘南新宿ライン':['JS','#e21f26','j'],'上野東京ライン':['上東','#f68b1e','j'],'南武線':['JN','#f5c400','j'],'武蔵野線':['JM','#f15a22','j'],'京葉線':['JE','#c9252f','j'],'青梅線':['JC','#f15a22','j'],'横浜線':['JH','#80c241','j'],'八高線':['八高','#a8a39d','j'],'宇都宮線':['JU','#f68b1e','j'],'高崎線':['JU','#f68b1e','j'],'東北新幹線':['JR','#1a9c4b','js'],'東海道新幹線':['JR','#005bac','js'],'銀座線':['G','#ff9500','m'],'丸ノ内線':['M','#f62e36','m'],'日比谷線':['H','#9e9e96','m'],'東西線':['T','#009bbf','m'],'千代田線':['C','#00bb85','m'],'有楽町線':['Y','#c1a470','m'],'半蔵門線':['Z','#8f76d6','m'],'南北線':['N','#00ac9b','m'],'副都心線':['F','#9c5e31','m'],'浅草線':['A','#e85298','t'],'三田線':['I','#0079c2','t'],'都営新宿線':['S','#6cbb5a','t'],'大江戸線':['E','#b6007a','t'],'都電荒川線':['SA','#e6007e','p'],'日暮里・舎人ライナー':['NT','#ff6d99','p'],'京王線':['KO','#d6006f','p'],'京王新線':['KO','#d6006f','p'],'京王相模原線':['KO','#d6006f','p'],'井の頭線':['IN','#1d3f9e','p'],'小田急線':['OH','#1f86d6','p'],'小田急多摩線':['OT','#1f86d6','p'],'東急東横線':['TY','#d7263d','p'],'東急田園都市線':['DT','#2a9d5c','p'],'東急目黒線':['MG','#009cd2','p'],'東急大井町線':['OM','#f18c43','p'],'東急池上線':['IK','#ee86a7','p'],'東急多摩川線':['TM','#ae0378','p'],'東急世田谷線':['SG','#fcc70d','p dk'],'東急新横浜線':['SH','#890d84','p'],'西武池袋線':['SI','#ef810f','p'],'西武有楽町線':['SI','#ef810f','p'],'西武豊島線':['SI','#ef810f','p'],'西武新宿線':['SS','#00a0de','p'],'西武国分寺線':['SK','#00a650','p'],'西武多摩湖線':['ST','#f39800','p'],'西武多摩川線':['SW','#ef810f','p'],'東武東上線':['TJ','#004098','p'],'東武スカイツリーライン':['TS','#0b6bb5','p'],'東武亀戸線':['TS','#0b6bb5','p'],'東武大師線':['TS','#0b6bb5','p'],'東武アーバンパークライン':['TD','#28b0f0','p'],'京急本線':['KK','#e83344','p'],'京急大師線':['KK','#e83344','p'],'京成本線':['KS','#005aaa','p'],'京成押上線':['KS','#005aaa','p'],'京成金町線':['KS','#005aaa','p'],'新京成線':['SL','#ee78a0','p'],'相鉄本線':['SO','#0072bc','p'],'みなとみらい線':['MM','#003f98','p'],'横浜市営地下鉄ブルーライン':['B','#0078c8','t'],'横浜市営地下鉄グリーンライン':['G','#00b16b','t'],'つくばエクスプレス':['TX','#e60012','p'],'りんかい線':['R','#00418e','p'],'ゆりかもめ':['U','#00a0e9','p'],'東京モノレール':['MO','#005bac','p'],'多摩モノレール':['TT','#f39800','p']};
 const lineChip=l=>{const[cd,cl,ty]=LM[l]||[l.slice(0,2),'#8d93a8','p'];return `<span class="lnb"><span class="lgm ${ty}" style="--lc:${cl}">${cd}</span>${l}</span>`};
 const LMK=[['shop','買い物'],['street','商店街・横丁'],['sight','名所・公園']];
