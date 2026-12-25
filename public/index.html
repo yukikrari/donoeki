@@ -255,6 +255,27 @@ body:not([data-view=top]) #top,[data-view=top] .wrap{display:none}
  [data-view=top] .quick .cta{min-height:44px;font-size:17px;padding:2px 20px;margin:2px 0 0}
  [data-view=top] .quick .cta b{font-size:22px}
 }
+.zpm{display:none}
+@media(max-width:640px){
+ /* マップは画面いっぱい */
+ body[data-view=map]{overflow:hidden;padding:0}
+ body[data-view=map] header,body[data-view=map] #pre,body[data-view=map] #chips,body[data-view=map] #hit{display:none}
+ body[data-view=map] .tools{grid-template-columns:minmax(0,1fr) auto;margin:0}
+ body[data-view=map] .tools #q{grid-column:1}
+ body[data-view=map] .tools #fbtn{grid-column:2;grid-row:1;min-height:44px}
+ [data-view=map] #board{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:60px;bottom:calc(69px + env(safe-area-inset-bottom));z-index:4;margin:0;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;overflow:hidden;background:#dcefb9}
+ [data-view=map] #board>div{display:flex;flex-direction:column;flex:1;min-height:0}
+ [data-view=map] .ctl{grid-template-columns:1fr 1fr;gap:6px;padding:5px 8px}
+ [data-view=map] .ctl label{display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}
+ [data-view=map] .ctl select{flex:1;min-width:0;min-height:36px;font-size:13px;padding:0 4px}
+ [data-view=map] #map,[data-view=map] #map.zoomed{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ [data-view=map] .lg{flex:none;margin:0;padding:5px 8px;font-size:11px;background:#fffdf4;border-top:2px solid var(--ink)}
+ [data-view=map] #map.far .nd text,[data-view=map] #map.far .bg{display:none}
+ [data-view=map] .zpm{display:grid;gap:8px;position:fixed;left:10px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:5}
+ .zpm button{width:44px;height:44px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-size:24px;font-weight:800;line-height:1;box-shadow:0 3px 0 var(--ink)}
+ .zpm button:disabled{opacity:.4}
+ [data-view=map] #fab{bottom:calc(112px + env(safe-area-inset-bottom))}
+}
 </style></head><body>
 <nav class="nav" aria-label="ページ"><button data-v="top"><svg class="ni" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 13h18v11H5z" fill="var(--nb)" stroke="var(--nc)" stroke-width="2.4" stroke-linejoin="round"/><path d="M2.5 14L14 4.5 25.5 14z" fill="var(--na)" stroke="var(--nc)" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="16.5" width="6" height="7.5" rx="1" fill="var(--nc)"/><circle cx="14" cy="10.2" r="2.2" fill="#fff" stroke="var(--nc)" stroke-width="1.6"/></svg><span>トップ</span></button><button data-v="list"><svg class="ni" viewBox="0 0 28 28" aria-hidden="true"><rect x="3.5" y="4.5" width="21" height="19" rx="3.5" fill="var(--nb)" stroke="var(--nc)" stroke-width="2.4"/><rect x="6.5" y="8" width="5" height="3.5" rx="1" fill="var(--na)"/><rect x="13.5" y="8.8" width="8" height="2" rx="1" fill="var(--nc)"/><rect x="6.5" y="13.2" width="5" height="3.5" rx="1" fill="var(--ny)" stroke="var(--nc)" stroke-width=".9"/><rect x="13.5" y="14" width="8" height="2" rx="1" fill="var(--nc)"/><rect x="6.5" y="18.4" width="5" height="2.6" rx="1" fill="var(--ng)"/><rect x="13.5" y="18.8" width="8" height="2" rx="1" fill="var(--nc)"/></svg><span>駅一覧</span></button><button data-v="map"><svg class="ni" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="4.5" width="22" height="19" rx="3.5" fill="var(--nb)" stroke="var(--nc)" stroke-width="2.4"/><path d="M5 17.5C9.5 17.5 10 10.5 15 10.5S19.5 15 23 11" fill="none" stroke="var(--na)" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="17.2" r="2.7" fill="#fff" stroke="var(--nc)" stroke-width="1.9"/><circle cx="15" cy="10.5" r="2.9" fill="var(--ny)" stroke="var(--nc)" stroke-width="1.9"/><circle cx="20.8" cy="13" r="2.7" fill="var(--nc)" stroke="var(--nc)" stroke-width="1.1"/></svg><span>マップ</span></button><button data-v="cmp"><svg class="ni" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 7a2 2 0 012-2h7.5v18H5a2 2 0 01-2-2v-4.2a2.2 2.2 0 000-4.4z" fill="var(--nb)" stroke="var(--nc)" stroke-width="2.2" stroke-linejoin="round"/><path d="M25 7a2 2 0 00-2-2h-7.5v18H23a2 2 0 002-2v-4.2a2.2 2.2 0 010-4.4z" fill="var(--na)" stroke="var(--nc)" stroke-width="2.2" stroke-linejoin="round"/><path d="M6.5 11.5h4M6.5 15.5h3M17.5 11.5h4M18.5 15.5h3" stroke="var(--nc)" stroke-width="1.9" stroke-linecap="round"/></svg><span class="pc-lbl">横並び比較</span><b class="sm-lbl">比較</b><em class="bdg"></em></button></nav>
 <header><h1 class="vh">つぎ、どの駅すむ？</h1><div id="hero"></div></header>
@@ -277,7 +298,7 @@ body:not([data-view=top]) #top,[data-view=top] .wrap{display:none}
 <div id="pre"></div><div id="chips"></div>
 <section id="board" aria-label="すごろくマップ"><div class="bd">
 <div class="ctl"><label id="jl">路線へ移動<select id="jump"></select></label><label>マスに出す印<select id="mk"></select></label><button type="button" class="zbtn" id="zm" aria-pressed="false">拡大して見る</button></div>
-<div id="map"></div><div class="lg" id="lg"></div></div></section>
+<div id="map"></div><div class="zpm"><button type="button" data-z="1" aria-label="地図を拡大">＋</button><button type="button" data-z="-1" aria-label="地図を縮小">−</button></div><div class="lg" id="lg"></div></div></section>
 <div id="view"></div>
 <details class="how"><summary>ランク・にぎやか度の決め方と出典</summary>
 <p>194駅の中の順位で、<b>アクセス</b>は SS、S、A+、A、B+、B、C+、C の8段階、<b>治安</b>は件数の少ない順に 平和そのもの・のんびり安心・ふつう・ちょっと用心・事件多発 のマーク5段階、<b>にぎやか度</b>は 超都会・大都会・繁華街・にぎやか・ほどよい・おだやか・静かめ・田舎 の8段階に分けています。家賃はランク付けせず、相場の金額をそのまま載せています。治安とにぎやか度は、駅から半径800mを対象にした推定値です。</p>
@@ -484,7 +505,7 @@ function draw(){const R=rows(),c=chips();
  $$('#fg select').forEach(x=>x.value=F.rank[x.dataset.k]||'');$$('#fr input').forEach(x=>x.checked=F.train.has(x.value));$$('#fl input').forEach(x=>x.checked=F.line.has(x.value));$$('#fw input').forEach(x=>x.checked=F.ward.has(x.value));
  $$('#pre button').forEach((b,i)=>b.setAttribute('aria-pressed',PRE[i][2]()));
  $('#chips').innerHTML=c.map(([l],i)=>`<button data-i="${i}" aria-label="${l}を消す">${l}　×</button>`).join('')+(c.length>1?'<button class="all">すべて消す</button>':'');
- sync(R);$('#hit').textContent=`${R.length}駅`;$('#fbtn').textContent=c.length?`絞り込み ${c.length}`:'絞り込み';$('#done').textContent=`${R.length}駅を表示`;document.body.dataset.view=view;if(view==='map'&&initMap.back){const m=$('#map');initMap.size();if(!initMap.sized){initMap.sized=true;const p=XY[nowS||'新宿']||XY['新宿'];initMap.go(p[0],false,p[1])}else if(!m.scrollLeft)m.scrollLeft=initMap.x||0}
+ sync(R);$('#hit').textContent=`${R.length}駅`;$('#fbtn').textContent=c.length?`絞り込み ${c.length}`:'絞り込み';$('#done').textContent=`${R.length}駅を表示`;document.body.dataset.view=view;if(view==='map'&&initMap.back){const m=$('#map');initMap.size();if(!initMap.sized){initMap.sized=true;const p=XY[nowS||'新宿']||XY['新宿'];initMap.go(p[0],false,p[1])}else if(!m.scrollLeft&&!m.scrollTop){m.scrollLeft=initMap.x||0;m.scrollTop=initMap.y||0}}
  $$('nav button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.v===view);if(b.dataset.v==='cmp'){b.querySelector('span').textContent=picked.size?`横並び比較（${picked.size}）`:'横並び比較';const bd=b.querySelector('.bdg');if(bd)bd.textContent=picked.size||''}});$('#view').innerHTML=view==='cmp'?cmp():mode==='card'?cards(R):list(R);
  $$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));head();
  $$('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sort))}
@@ -531,7 +552,7 @@ const RT=[['そのほか','#8d93a8',[['上野','浅草','押上'],['押上','浅
 const cs=Object.values(XY).map(p=>p[0]),rs=Object.values(XY).map(p=>p[1]);
 const MINC=Math.min(0,...cs),MAXC=Math.max(18,...cs),MINR=Math.min(0,...rs),MAXR=Math.max(10,...rs);
 const CW=78,CH=82,X=c=>(c-MINC)*CW+48,Y=r=>(r-MINR)*CH+42,MW=X(MAXC)+48,MH=Y(MAXR)+58;
-let zoom=1,wideMap=false,nowS='',cand=[],pool=[],pkey='',busy=false,tm;
+let zoom=1,mz=.9,wideMap=false,nowS='',cand=[],pool=[],pkey='',busy=false,tm;
 const ringC={};RT.slice(1).forEach(([l,c])=>D.forEach(d=>{if(!ringC[d.n]&&d.lines.includes(l)&&l!=='山手線')ringC[d.n]=c}));D.forEach(d=>{ringC[d.n]??=d.lines.includes('山手線')?'#7dbb3f':'#8d93a8'});
 const tree=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 0h6v12h-6z" fill="#8a5a36"/><circle cy="-8" r="13" fill="#6cb85f"/><circle cx="-4" cy="-12" r="5" fill="#8fd07c"/></g>`;
 function initMap(){
@@ -553,11 +574,15 @@ function initMap(){
  $('#jump').innerHTML='<option value="">選ぶ</option>'+RT.slice(1).map(x=>`<option>${x[0]}</option>`).join('');
  $('#mk').innerHTML='<option value="">なし</option>'+V3.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
  // 広い画面は全体表示＋「拡大して見る」で寄れるようにする。狭い画面は駅名が読める大きさにして横移動
- const size=()=>{const m=$('#map'),w=m.clientWidth;if(!w)return;const mob=innerWidth<900;$('#zm').hidden=mob;m.classList.toggle('zoomed',!mob&&wideMap);
-  zoom=mob?Math.max(.82,w/MW):wideMap?Math.max(.95,w/MW):w/MW;
+ const size=()=>{const m=$('#map'),w=m.clientWidth;if(!w)return;const mob=innerWidth<900;const ph=innerWidth<=640;$('#zm').hidden=mob;m.classList.toggle('zoomed',ph||!mob&&wideMap);m.classList.toggle('far',ph&&mz<.65);
+  zoom=ph?mz:mob?Math.max(.82,w/MW):wideMap?Math.max(.95,w/MW):w/MW;
   const s=$('#map svg.m');s.style.width=MW*zoom+'px';s.style.height=MH*zoom+'px';$('#jl').hidden=MW*zoom<=w+2};
  const go2=(c,sm,r)=>{const m=$('#map'),left=Math.max(0,X(c)*zoom-m.clientWidth/2),top=r==null?m.scrollTop:Math.max(0,Y(r)*zoom-m.clientHeight/2);clearTimeout(tm);if(!sm||calm()){m.scrollLeft=left;if(r!=null&&m.classList.contains('zoomed'))m.scrollTop=top;return}m.scrollTo({left,top:m.classList.contains('zoomed')?top:m.scrollTop,behavior:'smooth'});tm=setTimeout(()=>{m.scrollLeft=left;if(r!=null&&m.classList.contains('zoomed'))m.scrollTop=top},900)};
- size();if($('#map').clientWidth){initMap.sized=true;go2(XY['新宿'][0])}initMap.go=go2;initMap.size=size;initMap.back=true;initMap.x=$('#map').scrollLeft;$('#map').onscroll=()=>{const m=$('#map');if(m.clientWidth&&view==='map')initMap.x=m.scrollLeft};
+ size();if($('#map').clientWidth){initMap.sized=true;go2(XY['新宿'][0],false,XY['新宿'][1])}initMap.go=go2;initMap.size=size;initMap.back=true;initMap.x=$('#map').scrollLeft;initMap.y=$('#map').scrollTop;$('#map').onscroll=()=>{const m=$('#map');if(m.clientWidth&&view==='map'){initMap.x=m.scrollLeft;initMap.y=m.scrollTop}};
+ // スマホの＋−。画面の中央を保ったまま大きさを変える
+ $$('.zpm button').forEach(b=>b.onclick=()=>{const m=$('#map'),cx=(m.scrollLeft+m.clientWidth/2)/zoom,cy=(m.scrollTop+m.clientHeight/2)/zoom;clearTimeout(tm);
+  mz=Math.min(1.35,Math.max(.45,mz*(+b.dataset.z>0?1.25:.8)));size();m.scrollLeft=cx*zoom-m.clientWidth/2;m.scrollTop=cy*zoom-m.clientHeight/2;
+  $('.zpm [data-z="1"]').disabled=mz>=1.35;$('.zpm [data-z="-1"]').disabled=mz<=.45});
  $('#zm').onclick=()=>{wideMap=!wideMap;$('#zm').setAttribute('aria-pressed',wideMap);$('#zm').textContent=wideMap?'全体表示に戻す':'拡大して見る';size();if(wideMap){const p=XY[nowS||'新宿']||XY['新宿'];go2(p[0],false,p[1])}};
  $('#jump').onchange=e=>{const l=RT.find(x=>x[0]===e.target.value);if(!l)return;const q=l[2].flat().filter(a=>typeof a==='string'&&XY[a]),a=q.map(n=>XY[n][0]),b=q.map(n=>XY[n][1]),m=$('#map'),wide=(Math.max(...a)-Math.min(...a)+1.2)*CW*zoom>m.clientWidth;
   const cx=wide?a[0]:(Math.max(...a)+Math.min(...a))/2,cy=wide?b[0]:(Math.max(...b)+Math.min(...b))/2;
